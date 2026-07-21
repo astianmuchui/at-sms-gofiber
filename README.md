@@ -51,6 +51,32 @@ func main() {
 }
 ```
 
+## Handling inbound webhooks
+
+Africa's Talking posts delivery reports and incoming messages to your callback URLs as form-encoded data. Parse them from a Fiber handler with the `Parse*` helpers:
+
+```go
+app.Post("/sms/delivery-report", func(c fiber.Ctx) error {
+	report, err := v1.ParseDeliveryReport(c)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("%+v\n", report)
+	return c.SendStatus(fiber.StatusOK)
+})
+
+app.Post("/sms/incoming", func(c fiber.Ctx) error {
+	msg, err := v1.ParseIncomingMessage(c)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("%+v\n", msg)
+	return c.SendStatus(fiber.StatusOK)
+})
+```
+
+`ParseBulkSMSOptOut` and `ParseSubscriptionNotification` follow the same pattern for opt-out and subscription-update callbacks.
+
 ## Testing
 
 ```bash
@@ -59,4 +85,4 @@ go test -v ./...
 
 ## License
 
-No license specified yet.
+MIT — see [LICENSE](LICENSE).
