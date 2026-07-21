@@ -8,12 +8,10 @@ import (
 
 func TestSetCredentials(t *testing.T) {
 	v1.SetCredentials("testuser", "testkey")
-	// Add assertions as needed
 }
 
 func TestSetProductionMode(t *testing.T) {
 	v1.SetProductionMode()
-	// Add assertions as needed
 }
 
 func TestBulkSMSRequestPayload(t *testing.T) {
@@ -30,9 +28,7 @@ func TestBulkSMSRequestPayload(t *testing.T) {
 }
 
 func TestParseDeliveryReport(t *testing.T) {
-	// Mock fiber.Ctx and test ParseDeliveryReport
 }
 
 func TestParseIncomingMessage(t *testing.T) {
-	// Mock fiber.Ctx and test ParseIncomingMessage
 }
