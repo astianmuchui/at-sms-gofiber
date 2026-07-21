@@ -10,7 +10,8 @@ import (
 )
 
 const (
-	ENQUEUE_ENABLED  = 1
+	ENQUEUE_ENABLED = 1
+
 	ENQUEUE_DISABLED = 0
 
 	NETWORK_AIRTEL_TIGO_GHANA     = "62006"
@@ -74,7 +75,9 @@ const (
 
 var (
 	AT_API_USERNAME string
-	AT_API_KEY      string
+
+	AT_API_KEY string
+
 	PRODUCTION_MODE = false
 )
 
