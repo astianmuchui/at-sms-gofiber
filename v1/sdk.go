@@ -231,7 +231,7 @@ func (b *BulkSMSRequestPayload) Send() (*BulkSMSResponsePayload, error) {
 		Param: map[string]string{
 			"username": AT_API_USERNAME,
 		},
-		Body: bjson,
+		Body: string(bjson),
 	})
 	if err != nil {
 		return &BulkSMSResponsePayload{}, err
