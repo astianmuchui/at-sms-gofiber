@@ -111,12 +111,12 @@ app.Post("/sms/incoming", func(c fiber.Ctx) error {
 
 ### Enqueue mode
 
-Used for the `Enqueue`/`BulkSMSMode` field on send payloads to control whether a message is sent immediately or queued for later delivery.
+Used for the `Enqueue` field on send payloads to control whether a message is sent immediately or queued for later delivery.
 
 | Constant | Value | Meaning |
 | --- | --- | --- |
-| `ENQUEUE_DISABLED` | `0` | Send immediately (default). |
-| `ENQUEUE_ENABLED` | `1` | Queue the message for later delivery. |
+| `ENQUEUE_DISABLED` | `false` | Send immediately (default). |
+| `ENQUEUE_ENABLED` | `true` | Queue the message for later delivery. |
 
 ### Network codes
 

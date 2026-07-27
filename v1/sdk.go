@@ -11,9 +11,9 @@ import (
 )
 
 const (
-	ENQUEUE_ENABLED = 1
+	ENQUEUE_ENABLED = true
 
-	ENQUEUE_DISABLED = 0
+	ENQUEUE_DISABLED = false
 
 	NETWORK_AIRTEL_TIGO_GHANA     = "62006"
 	NETWORK_VODAFONE_GHANA        = "62002"
@@ -96,7 +96,7 @@ type BulkSMSRequestPayload struct {
 	PhoneNumbers []string `json:"phoneNumbers" validate:"required,min=1"`
 	Message      string   `json:"message" validate:"required"`
 	SenderId     string   `json:"senderId" validate:"required"`
-	Enqueue      int      `json:"enqueue" validate:"omitempty,oneof=0 1"`
+	Enqueue      bool     `json:"enqueue"`
 }
 
 type BulkSMSResponsePayload struct {
@@ -121,7 +121,7 @@ type BulkLegacySMSPayload struct {
 	To                   string `json:"to" validate:"required"`
 	Message              string `json:"message" validate:"required"`
 	BulkSMSMode          int    `json:"bulkSMSMode"`
-	Enqueue              int    `json:"enqueue"`
+	Enqueue              bool   `json:"enqueue"`
 	Keyword              string `json:"keyword"`
 	LinkId               string `json:"linkId"`
 	RetryDurationInHours int    `json:"retryDurationInHours"`
@@ -132,7 +132,7 @@ type BulkPremiumSMSPayload struct {
 	To                   string `json:"to" validate:"required"`
 	Message              string `json:"message" validate:"required"`
 	From                 string `json:"from" validate:"required"`
-	Enqueue              int    `json:"enqueue"`
+	Enqueue              bool   `json:"enqueue"`
 	Keyword              string `json:"keyword"`
 	LinkId               string `json:"linkId"`
 	RetryDurationInHours int    `json:"retryDurationInHours"`
