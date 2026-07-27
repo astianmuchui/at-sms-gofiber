@@ -209,6 +209,10 @@ type SubscriptionNotification struct {
 
 func (b *BulkSMSRequestPayload) Send() (*BulkSMSResponsePayload, error) {
 	bjson, err := json.Marshal(b)
+	if err != nil {
+		return &BulkSMSResponsePayload{}, err
+	}
+
 	var cli = client.New()
 	var url string
 
@@ -229,11 +233,20 @@ func (b *BulkSMSRequestPayload) Send() (*BulkSMSResponsePayload, error) {
 		},
 		Body: bjson,
 	})
+	if err != nil {
+		return &BulkSMSResponsePayload{}, err
+	}
+
+	if res.StatusCode() >= 300 {
+		return &BulkSMSResponsePayload{}, fmt.Errorf("africastalking: unexpected status %d: %s", res.StatusCode(), res.String())
+	}
 
 	var resp BulkSMSResponsePayload
-	err = json.Unmarshal(res.Body(), &resp)
+	if err := json.Unmarshal(res.Body(), &resp); err != nil {
+		return &BulkSMSResponsePayload{}, fmt.Errorf("africastalking: failed to parse response (status %d): %s", res.StatusCode(), res.String())
+	}
 
-	return &resp, err
+	return &resp, nil
 }
 
 func (b *BulkLegacySMSPayload) Send() (*BulkSMSResponsePayload, error) {
@@ -261,11 +274,20 @@ func (b *BulkLegacySMSPayload) Send() (*BulkSMSResponsePayload, error) {
 			url.QueryEscape(b.Message),
 			url.QueryEscape(b.Keyword)),
 	})
+	if err != nil {
+		return &BulkSMSResponsePayload{}, err
+	}
+
+	if res.StatusCode() >= 300 {
+		return &BulkSMSResponsePayload{}, fmt.Errorf("africastalking: unexpected status %d: %s", res.StatusCode(), res.String())
+	}
 
 	var resp BulkSMSResponsePayload
-	err = json.Unmarshal(res.Body(), &resp)
+	if err := json.Unmarshal(res.Body(), &resp); err != nil {
+		return &BulkSMSResponsePayload{}, fmt.Errorf("africastalking: failed to parse response (status %d): %s", res.StatusCode(), res.String())
+	}
 
-	return &resp, err
+	return &resp, nil
 }
 
 func (p *SMSPremiumSubscriptionPayload) Send() (*BulkSMSResponsePayload, error) {
@@ -299,10 +321,16 @@ func (p *SMSPremiumSubscriptionPayload) Send() (*BulkSMSResponsePayload, error) 
 		return &BulkSMSResponsePayload{}, err
 	}
 
-	var resp BulkSMSResponsePayload
-	err = json.Unmarshal(res.Body(), &resp)
+	if res.StatusCode() >= 300 {
+		return &BulkSMSResponsePayload{}, fmt.Errorf("africastalking: unexpected status %d: %s", res.StatusCode(), res.String())
+	}
 
-	return &resp, err
+	var resp BulkSMSResponsePayload
+	if err := json.Unmarshal(res.Body(), &resp); err != nil {
+		return &BulkSMSResponsePayload{}, fmt.Errorf("africastalking: failed to parse response (status %d): %s", res.StatusCode(), res.String())
+	}
+
+	return &resp, nil
 }
 
 func (p *SMSPremiumSubscriptionPayload) SendSubscription() (*BulkSMSResponsePayload, error) {
@@ -339,10 +367,16 @@ func (p *SMSPremiumSubscriptionPayload) SendSubscription() (*BulkSMSResponsePayl
 		return &BulkSMSResponsePayload{}, err
 	}
 
-	var resp BulkSMSResponsePayload
-	err = json.Unmarshal(res.Body(), &resp)
+	if res.StatusCode() >= 300 {
+		return &BulkSMSResponsePayload{}, fmt.Errorf("africastalking: unexpected status %d: %s", res.StatusCode(), res.String())
+	}
 
-	return &resp, err
+	var resp BulkSMSResponsePayload
+	if err := json.Unmarshal(res.Body(), &resp); err != nil {
+		return &BulkSMSResponsePayload{}, fmt.Errorf("africastalking: failed to parse response (status %d): %s", res.StatusCode(), res.String())
+	}
+
+	return &resp, nil
 }
 
 func (f *FetchMessagesRequestPayload) Fetch() (*FetchMessagesResponsePayload, error) {
@@ -370,10 +404,16 @@ func (f *FetchMessagesRequestPayload) Fetch() (*FetchMessagesResponsePayload, er
 		return &FetchMessagesResponsePayload{}, err
 	}
 
-	var resp FetchMessagesResponsePayload
-	err = json.Unmarshal(res.Body(), &resp)
+	if res.StatusCode() >= 300 {
+		return &FetchMessagesResponsePayload{}, fmt.Errorf("africastalking: unexpected status %d: %s", res.StatusCode(), res.String())
+	}
 
-	return &resp, err
+	var resp FetchMessagesResponsePayload
+	if err := json.Unmarshal(res.Body(), &resp); err != nil {
+		return &FetchMessagesResponsePayload{}, fmt.Errorf("africastalking: failed to parse response (status %d): %s", res.StatusCode(), res.String())
+	}
+
+	return &resp, nil
 }
 
 func ParseDeliveryReport(c fiber.Ctx) (*DeliveryReportNotification, error) {
