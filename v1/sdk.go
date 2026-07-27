@@ -295,6 +295,10 @@ func (p *SMSPremiumSubscriptionPayload) Send() (*BulkSMSResponsePayload, error) 
 			url.QueryEscape(p.RequestId)),
 	})
 
+	if err != nil {
+		return &BulkSMSResponsePayload{}, err
+	}
+
 	var resp BulkSMSResponsePayload
 	err = json.Unmarshal(res.Body(), &resp)
 
@@ -331,6 +335,10 @@ func (p *SMSPremiumSubscriptionPayload) SendSubscription() (*BulkSMSResponsePayl
 			url.QueryEscape(p.UserAgent)),
 	})
 
+	if err != nil {
+		return &BulkSMSResponsePayload{}, err
+	}
+
 	var resp BulkSMSResponsePayload
 	err = json.Unmarshal(res.Body(), &resp)
 
@@ -358,6 +366,9 @@ func (f *FetchMessagesRequestPayload) Fetch() (*FetchMessagesResponsePayload, er
 			"lastReceivedId": f.LastReceivedID,
 		},
 	})
+	if err != nil {
+		return &FetchMessagesResponsePayload{}, err
+	}
 
 	var resp FetchMessagesResponsePayload
 	err = json.Unmarshal(res.Body(), &resp)
