@@ -7,6 +7,7 @@ import (
 
 	"github.com/gofiber/fiber/v3"
 	"github.com/gofiber/fiber/v3/client"
+	"github.com/gofiber/fiber/v3/log"
 )
 
 const (
@@ -240,6 +241,8 @@ func (b *BulkSMSRequestPayload) Send() (*BulkSMSResponsePayload, error) {
 	if res.StatusCode() >= 300 {
 		return &BulkSMSResponsePayload{}, fmt.Errorf("africastalking: unexpected status %d: %s", res.StatusCode(), res.String())
 	}
+
+	log.Info(res)
 
 	var resp BulkSMSResponsePayload
 	if err := json.Unmarshal(res.Body(), &resp); err != nil {
